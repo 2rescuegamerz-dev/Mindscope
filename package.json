@@ -1,0 +1,10 @@
+{
+  "name": "mindscope",
+  "version": "0.2.0",
+  "description": "MindScope - paid 20-question reasoning screening (MVP logic)",
+  "main": "src/server.js",
+  "scripts": { "start": "node --env-file-if-exists=.env src/server.js", "test": "node --test" },
+  "engines": { "node": ">=22.13" },
+  "license": "UNLICENSED",
+  "dependencies": { "express": "^4.19.2" }
+}

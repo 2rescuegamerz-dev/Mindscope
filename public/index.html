@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MindScope: IQ and career guidance test</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="/"><span class="logo-mark"></span>MindScope</a>
+    <button class="btn ghost small" id="btn-lang" type="button">हिंदी</button>
+  </header>
+  <main>
+    <section id="screen-landing" class="screen active">
+      <div class="hero"><div class="hero-copy">
+        <h1 data-i18n="headline"></h1>
+        <p class="lead" data-i18n="sub"></p>
+        <button class="btn" id="btn-start" data-i18n="start"></button>
+        <p class="meta" data-i18n="meta"></p>
+      </div><div class="scope" aria-hidden="true"><i></i><i></i><i></i><b id="scope-dot"></b></div></div>
+      <ul class="benefits">
+        <li><strong data-i18n="b1t"></strong><span data-i18n="b1"></span></li>
+        <li><strong data-i18n="b2t"></strong><span data-i18n="b2"></span></li>
+        <li><strong data-i18n="b3t"></strong><span data-i18n="b3"></span></li>
+      </ul>
+    </section>
+
+    <section id="screen-details" class="screen">
+      <h2 data-i18n="aboutYou"></h2>
+      <form id="details-form" class="card" novalidate>
+        <label><span data-i18n="age"></span><input type="number" name="age" min="5" max="100" inputmode="numeric" required></label>
+        <fieldset><legend data-i18n="interests"></legend><div id="interest-list" class="chips"></div></fieldset>
+        <label class="check" id="consent-row" hidden><input type="checkbox" name="consent"> <span data-i18n="consent"></span></label>
+        <p class="error" id="details-error" role="alert"></p>
+        <button class="btn" type="submit" data-i18n="continue"></button>
+      </form>
+    </section>
+
+    <section id="screen-pay" class="screen">
+      <h2 data-i18n="payTitle"></h2>
+      <div class="card">
+        <p class="price">₹49 <small data-i18n="oneTime"></small></p>
+        <ul class="list"><li data-i18n="p1"></li><li data-i18n="p2"></li><li data-i18n="p3"></li></ul>
+        <p class="error" id="pay-error" role="alert"></p>
+        <button class="btn" id="btn-pay" data-i18n="payBtn"></button>
+      </div>
+    </section>
+
+    <section id="screen-verify" class="screen"><h2 id="verify-title"></h2><p class="lead small" id="verify-msg"></p>
+      <button class="btn" id="btn-retry-pay" hidden data-i18n="tryAgain"></button></section>
+
+    <section id="screen-quiz" class="screen">
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="bar"></div></div>
+      <p class="meta row"><span id="step-label"></span><span id="timer" class="timer"></span></p>
+      <div class="card q-card">
+        <p class="tag" id="q-domain"></p>
+        <div id="memorize" class="memorize" hidden></div>
+        <h2 id="q-text" class="pre"></h2>
+        <div id="q-options" class="options" role="radiogroup"></div>
+      </div>
+      <div class="actions"><button class="btn" id="btn-next" disabled data-i18n="next"></button></div>
+    </section>
+
+    <section id="screen-results" class="screen"><div id="results"></div></section>
+  </main>
+  <footer><p class="fine" data-i18n="footer"></p></footer>
+  <script src="scripts/app.js"></script>
+</body>
+</html>
