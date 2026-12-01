@@ -1,0 +1,30 @@
+# Render "Blueprint". Deploys MindScope with a persistent disk (needed because SQLite is a file).
+services:
+  - type: web
+    name: mindscope
+    runtime: node
+    region: singapore          # closest Render region to India
+    plan: starter              # paid plan: free plans have no persistent disk and go to sleep
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: mindscope-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: NODE_ENV, value: production }
+      - { key: DB_PATH, value: /var/data/mindscope.db }
+      - { key: PAYMENT_GATEWAYS, value: "" }          # "" = payments closed. Set to cashfree when you are ready.
+      - { key: PAYMENT_DEFAULT_GATEWAY, value: cashfree }
+      - { key: CASHFREE_ENV, value: production }
+      - { key: BASE_URL, sync: false }                # your https website address
+      - { key: CASHFREE_PRODUCTION_CLIENT_ID, sync: false }
+      - { key: CASHFREE_PRODUCTION_CLIENT_SECRET, sync: false }
+      - { key: SMTP_HOST, sync: false }
+      - { key: SMTP_PORT, value: "587" }
+      - { key: SMTP_USER, sync: false }
+      - { key: SMTP_PASS, sync: false }
+      - { key: MAIL_FROM, sync: false }
+      - { key: ADMIN_KEY, sync: false }

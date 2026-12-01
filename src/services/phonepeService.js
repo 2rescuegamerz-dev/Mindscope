@@ -1,17 +1,18 @@
 // PhonePe PG V2 Standard Checkout. Endpoints for /checkout/v2/pay and /checkout/v2/order/{id}/status and the
 // webhook rule (Authorization = SHA256(user:pass)) were checked against PhonePe docs.
-// The OAuth token endpoint below is from memory: VERIFY it in the PhonePe "Authorization" doc before going live.
+// The OAuth token endpoints (sandbox + production) were re-checked against PhonePe's Authorization doc.
 const crypto = require('crypto');
 const BASES = { sandbox: 'https://api-preprod.phonepe.com/apis/pg-sandbox', production: 'https://api.phonepe.com/apis/pg' };
 const TOKEN_URL = { sandbox: BASES.sandbox + '/v1/oauth/token', production: 'https://api.phonepe.com/apis/identity-manager/v1/oauth/token' };
-const base = () => BASES[process.env.PHONEPE_ENV === 'production' ? 'production' : 'sandbox'];
+const override = () => (process.env.NODE_ENV !== 'production' && process.env.PHONEPE_BASE_URL) || null; // used only by automated tests
+const base = () => override() || BASES[process.env.PHONEPE_ENV === 'production' ? 'production' : 'sandbox'];
 let tok = { value: null, exp: 0 };
 
 async function token() {
   if (tok.value && Date.now() < tok.exp - 60000) return tok.value;
   const { PHONEPE_CLIENT_ID: id, PHONEPE_CLIENT_SECRET: secret, PHONEPE_CLIENT_VERSION: ver } = process.env;
   if (!id || !secret) throw new Error('PhonePe credentials missing in .env');
-  const r = await fetch(TOKEN_URL[process.env.PHONEPE_ENV === 'production' ? 'production' : 'sandbox'], {
+  const r = await fetch(override() ? override() + '/v1/oauth/token' : TOKEN_URL[process.env.PHONEPE_ENV === 'production' ? 'production' : 'sandbox'], {
     method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ client_id: id, client_version: ver || '1', client_secret: secret, grant_type: 'client_credentials' }) });
   const j = await r.json();

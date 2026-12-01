@@ -10,7 +10,11 @@
       b3t: 'Your IQ range and careers', b3: 'See an estimated IQ range, your strengths and matching career fields.',
       aboutYou: 'About you', age: 'Your age', interests: 'Fields you are interested in (optional)', consent: 'A parent or guardian has approved this payment and test.',
       continue: 'Continue', payTitle: 'Your results are ready', oneTime: 'one-time', p1: 'Your estimated IQ range', p2: 'Domain-wise results with explanations', p3: 'Strengths, areas to improve and career fields that suit you',
-      payBtn: 'Pay ₹49 and see results', footer: 'MindScope shows an estimated IQ range for self-discovery. It is not a clinical IQ test.', estIq: 'Estimated IQ range', tryAgain: 'Try payment again',
+      payBtn: 'Pay ₹49 and see results', footer: 'MindScope shows an estimated IQ range for self-discovery. It is not a clinical IQ test.', estIq: 'Estimated IQ range', emailTitle: 'Email me my results', emailBtn: 'Send', emailSent: 'Sent! Check your inbox and spam folder.', emailBad: 'Please enter a valid email address.', tryAgain: 'Try payment again',
+      phone: 'Mobile number (10 digits)', emailOpt: 'Email (optional)', payWith: 'Pay with', privacyLink: 'Privacy Policy', testBanner: 'TEST MODE: payments here are sandbox tests. No real money is charged.',
+      whyData: 'Why we ask: your mobile number is required by our payment partner to process the payment, and helps us find your order if you need support or a refund. Your email is optional and is used only to send your results and refund updates. We never sell your details.',
+      orderRef: 'Order ID', mismatch: 'Payment needs a manual check', mismatchMsg: 'We received a payment but could not verify it automatically. Nothing is lost. Please contact support with your order ID.',
+      refundedTitle: 'Payment refunded', refundedMsg: 'This payment has been refunded.', closed: 'Payments are not open yet. Please check back soon.', errSdk: 'Could not load the secure payment window. Check your connection and try again.',
       verifying: 'Confirming your payment…', verifyMsg: 'Please do not close this page.', failed: 'Payment not completed', failedMsg: 'No money was taken for this attempt, or it will be refunded by your bank. You can try again.',
       pending: 'Still waiting for confirmation', pendingMsg: 'If you paid, wait a minute and refresh this page.', next: 'Next question', finish: 'Finish',
       q: 'Question', of: 'of', memorise: 'Memorise this sequence. It will disappear.', timeLeft: 's left', yourResults: 'Your results', score: 'Score', accuracy: 'Accuracy', timeWeighted: 'Time-weighted', avgTime: 'Avg time per question',
@@ -26,7 +30,11 @@
       b3t: 'आपकी IQ रेंज और करियर', b3: 'अनुमानित IQ रेंज, आपकी ताकत और मेल खाते करियर क्षेत्र देखें।',
       aboutYou: 'आपके बारे में', age: 'आपकी उम्र', interests: 'आपकी रुचि के क्षेत्र (वैकल्पिक)', consent: 'माता-पिता या अभिभावक ने इस भुगतान और टेस्ट की अनुमति दी है।',
       continue: 'आगे बढ़ें', payTitle: 'आपके परिणाम तैयार हैं', oneTime: 'एक बार', p1: 'आपकी अनुमानित IQ रेंज', p2: 'क्षेत्रवार परिणाम और व्याख्या', p3: 'ताकत, सुधार के क्षेत्र और आपके लिए उपयुक्त करियर क्षेत्र',
-      payBtn: '₹49 दें और परिणाम देखें', footer: 'MindScope आत्म-खोज के लिए अनुमानित IQ रेंज दिखाता है। यह क्लिनिकल IQ टेस्ट नहीं है।', estIq: 'अनुमानित IQ रेंज', tryAgain: 'फिर से भुगतान करें',
+      payBtn: '₹49 दें और परिणाम देखें', footer: 'MindScope आत्म-खोज के लिए अनुमानित IQ रेंज दिखाता है। यह क्लिनिकल IQ टेस्ट नहीं है।', estIq: 'अनुमानित IQ रेंज', emailTitle: 'मेरे परिणाम ईमेल करें', emailBtn: 'भेजें', emailSent: 'भेज दिया गया! इनबॉक्स और स्पैम फ़ोल्डर देखें।', emailBad: 'कृपया सही ईमेल पता लिखें।', tryAgain: 'फिर से भुगतान करें',
+      phone: 'मोबाइल नंबर (10 अंक)', emailOpt: 'ईमेल (वैकल्पिक)', payWith: 'भुगतान का माध्यम', privacyLink: 'गोपनीयता नीति', testBanner: 'टेस्ट मोड: यहाँ के भुगतान सैंडबॉक्स टेस्ट हैं। कोई असली पैसा नहीं कटेगा।',
+      whyData: 'हम यह क्यों पूछते हैं: भुगतान प्रोसेस करने के लिए हमारे पेमेंट पार्टनर को आपका मोबाइल नंबर चाहिए, और सहायता या रिफंड की ज़रूरत पर यह आपका ऑर्डर खोजने में मदद करता है। ईमेल वैकल्पिक है और केवल आपके परिणाम और रिफंड अपडेट भेजने के लिए उपयोग होता है। हम आपकी जानकारी कभी नहीं बेचते।',
+      orderRef: 'ऑर्डर आईडी', mismatch: 'भुगतान की मैन्युअल जाँच ज़रूरी है', mismatchMsg: 'हमें भुगतान मिला है पर उसे अपने आप सत्यापित नहीं कर पाए। आपका पैसा सुरक्षित है। कृपया अपनी ऑर्डर आईडी के साथ सहायता से संपर्क करें।',
+      refundedTitle: 'भुगतान वापस किया गया', refundedMsg: 'यह भुगतान वापस कर दिया गया है।', closed: 'भुगतान अभी शुरू नहीं हुए हैं। कृपया बाद में देखें।', errSdk: 'सुरक्षित भुगतान विंडो लोड नहीं हो सकी। कनेक्शन जाँचें और फिर कोशिश करें।',
       verifying: 'आपका भुगतान सत्यापित हो रहा है…', verifyMsg: 'कृपया यह पेज बंद न करें।', failed: 'भुगतान पूरा नहीं हुआ', failedMsg: 'आप फिर से कोशिश कर सकते हैं।',
       pending: 'पुष्टि की प्रतीक्षा है', pendingMsg: 'यदि आपने भुगतान किया है, तो एक मिनट बाद पेज रीफ्रेश करें।', next: 'अगला प्रश्न', finish: 'समाप्त करें',
       q: 'प्रश्न', of: '/', memorise: 'इस क्रम को याद करें। यह गायब हो जाएगा।', timeLeft: 'से. शेष', yourResults: 'आपके परिणाम', score: 'स्कोर', accuracy: 'सटीकता', timeWeighted: 'समय-भारित', avgTime: 'प्रति प्रश्न औसत समय',
@@ -66,13 +74,17 @@
   async function init() {
     applyLang(); api('POST', '/visit', JSON.parse(localStorage.getItem('ms_utm') || '{}')).catch(() => {});
     try {
-      const cfg = await api('GET', '/config');
+      const cfg = await api('GET', '/config'); S.emailEnabled = cfg.emailEnabled; $('btn-reset').hidden = !cfg.devTools; S.payments = cfg.payments; setupPayForm();
       $('interest-list').innerHTML = cfg.interests.map(i => `<label><input type="checkbox" value="${i}"><span data-label="${i}">${i}</span></label>`).join('');
     } catch (e) { console.error(e); $('details-error').textContent = e.message; } // shown when the user reaches the form
     const order = qs.get('order');
     if (S.token) { try { if (order) return verify(order); const st = await api('GET', '/assessment/state'); return st.completed ? afterQuiz() : nextQuestion(); }
       catch (e) { if (e.status === 401) { localStorage.removeItem('ms_token'); S.token = null; } } }
   }
+  $('btn-reset').onclick = async () => {   // developer tool: wipe this test session and go back to the home page
+    try { if (S.token) await api('POST', '/dev/reset'); } catch { /* session may already be gone */ }
+    ['ms_token', 'ms_utm'].forEach(k => localStorage.removeItem(k)); location.href = '/';
+  };
   $('btn-lang').onclick = () => { S.lang = S.lang === 'en' ? 'hi' : 'en'; localStorage.setItem('ms_lang', S.lang); applyLang(); };
   $('btn-start').onclick = () => show('details');
   $('details-form').elements.age.addEventListener('input', (e) => { $('consent-row').hidden = !(Number(e.target.value) > 0 && Number(e.target.value) < 18); });
@@ -86,20 +98,47 @@
   };
 
   // ---- Payment ----
-  $('btn-pay').onclick = $('btn-retry-pay').onclick = async () => {
-    $('pay-error').textContent = '';
-    try { const r = await api('POST', '/payments/create'); if (r.paid) return results(); location.href = r.redirectUrl; }
-    catch (err) { $('pay-error').textContent = err.message; show('pay'); }
+  function setupPayForm() {
+    const p = S.payments || {}, list = p.gateways || [];
+    $('test-banner').hidden = p.environment !== 'sandbox';
+    $('gateway-choice').hidden = list.length < 2;   // the choice only appears when BOTH gateways are enabled; the default is preselected
+    $('gateway-options').innerHTML = list.map(g => `<label><input type="radio" name="gateway" value="${g.id}" ${g.id === p.default ? 'checked' : ''}><span>${g.label}</span></label>`).join('');
+    if (!p.open) $('pay-error').textContent = t('closed');
+  }
+  function loadCashfreeSdk() {
+    return new Promise((resolve, reject) => {
+      if (window.Cashfree) return resolve();
+      const sc = document.createElement('script'); sc.src = 'https://sdk.cashfree.com/js/v3/cashfree.js';
+      sc.onload = resolve; sc.onerror = () => reject(new Error(t('errSdk'))); document.head.appendChild(sc);
+    });
+  }
+  async function startCheckout(r) {   // the server decided the order; the browser only opens the gateway's own secure checkout
+    if (r.checkout.type === 'cashfree_js') { await loadCashfreeSdk(); window.Cashfree({ mode: r.checkout.mode }).checkout({ paymentSessionId: r.checkout.sessionId, redirectTarget: '_self' }); return; }
+    throw new Error(t('errNet'));
+  }
+  $('pay-form').onsubmit = async (e) => {
+    e.preventDefault(); $('pay-error').textContent = ''; const f = e.target.elements, gw = document.querySelector('#gateway-options input:checked');
+    $('btn-pay').disabled = true;
+    try {
+      const r = await api('POST', '/payments/create', { phone: f.phone.value, email: f.email.value.trim() || undefined, gateway: gw ? gw.value : undefined });
+      if (r.paid) return results();
+      await startCheckout(r);
+    } catch (err) { $('pay-error').textContent = err.message; }
+    finally { $('btn-pay').disabled = false; }
   };
-  async function verify(order) { // Never unlock from the URL. Ask the server, which asks the payment provider.
+  $('btn-retry-pay').onclick = () => show('pay');
+  async function verify(order) { // Never unlock from the URL. Ask the server, which asks the payment gateway.
     show('verify'); $('verify-title').textContent = t('verifying'); $('verify-msg').textContent = t('verifyMsg'); $('btn-retry-pay').hidden = true;
+    const stop = (title, msg, retry) => { $('verify-title').textContent = t(title); $('verify-msg').textContent = `${t(msg)} (${t('orderRef')}: ${order})`; $('btn-retry-pay').hidden = !retry; };
     for (let i = 0; i < 12; i++) {
-      const { state } = await api('GET', '/payments/status?order=' + encodeURIComponent(order)).catch(() => ({ state: 'CREATED' }));
-      if (state === 'PAID') { history.replaceState({}, '', '/'); return results(); }
-      if (state === 'FAILED') { $('verify-title').textContent = t('failed'); $('verify-msg').textContent = t('failedMsg'); $('btn-retry-pay').hidden = false; return; }
+      const s = await api('GET', '/payments/status?order=' + encodeURIComponent(order)).catch(() => ({ state: 'CREATED' }));
+      if (s.paid) { history.replaceState({}, '', '/'); return results(); }
+      if (s.state === 'REFUNDED') return stop('refundedTitle', 'refundedMsg', false);
+      if (s.state === 'MISMATCH') return stop('mismatch', 'mismatchMsg', false);
+      if (['EXPIRED', 'FAILED_CREATE'].includes(s.state) || (s.state === 'CREATED' && ['FAILED', 'DROPPED'].includes(s.attempt))) return stop('failed', 'failedMsg', true);
       await new Promise(r => setTimeout(r, 2000));
     }
-    $('verify-title').textContent = t('pending'); $('verify-msg').textContent = t('pendingMsg');
+    stop('pending', 'pendingMsg', false);
   }
 
   // ---- Quiz ----
@@ -136,17 +175,22 @@
   const bar = (p) => `<div class="res-bar"><b style="width:${p}%"></b></div>`;
   async function results() {
     let r; try { r = await api('GET', '/assessment/results'); } catch (e) { if (e.status === 402) return show('pay'); return alert(e.message); }
-    show('results'); const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    show('results'); const emailBox = S.emailEnabled ? `<form id="email-form" class="card" novalidate><label>${t('emailTitle')}<input type="email" name="email" placeholder="you@example.com" maxlength="120" required></label><button class="btn" type="submit">${t('emailBtn')}</button><p class="meta" id="email-msg" role="status"></p></form>` : '';
+    const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     $('results').innerHTML = `<h2>${t('yourResults')}</h2>
       <div class="card iq"><p class="meta">${t('estIq')}</p><p class="iq-num">${esc(r.iq.label)}</p></div>
       <div class="card"><p><strong>${t('score')}:</strong> ${r.total}/${r.outOf} · <strong>${t('accuracy')}:</strong> ${r.percent}% · <strong>${t('timeWeighted')}:</strong> ${r.timeWeightedPercent}% · <strong>${t('avgTime')}:</strong> ${r.avgTimeSec}${t('sec')}</p>
       <p>${esc(r.summary)}</p></div>
-      <div class="res-grid">${r.domains.map(d => `<div class="res-row"><strong>${esc(d.label)}</strong> ${d.correct}/${d.total} · ${d.percent}% · ${d.avgTimeSec}${t('sec')}${bar(d.percent)}</div>`).join('')}</div>
+      ${emailBox}<div class="res-grid">${r.domains.map(d => `<div class="res-row"><strong>${esc(d.label)}</strong> ${d.correct}/${d.total} · ${d.percent}% · ${d.avgTimeSec}${t('sec')}${bar(d.percent)}</div>`).join('')}</div>
       ${r.strongest ? `<p><strong>${t('strongest')}:</strong> ${esc(r.strongest.label)} · <strong>${t('weakest')}:</strong> ${esc(r.weakest.label)}</p>` : ''}
       <h2>${r.fields.chosen.length ? t('yourFields') : t('fields')}</h2>
       ${(r.fields.chosen.length ? r.fields.chosen : r.fields.topOverall).map(f => `<div class="res-row"><strong>${esc(f.field)}</strong> ${f.alignment}% · ${esc(f.basedOn.join(' + '))}${bar(f.alignment)}</div>`).join('')}
       <p class="meta">${t('fieldNote')}</p><h2>${t('review')}</h2>
       ${r.details.map(d => `<div class="res-item"><p class="pre">${esc(d.question)}</p><p class="${d.correct ? 'ok' : 'bad'}">${t('yours')}: ${d.yourAnswer === null ? t('skipped') : esc(d.yourAnswer)} · ${d.timeSec}${t('sec')}</p>${d.correct ? '' : `<p>${t('correct')}: ${esc(d.correctAnswer)}</p>`}<p class="meta">${esc(d.explanation)}</p></div>`).join('')}`;
+    const ef = $('email-form');
+    if (ef) ef.onsubmit = async (e) => { e.preventDefault(); const m = $('email-msg'); m.textContent = '';
+      try { await api('POST', '/assessment/email', { email: ef.elements.email.value }); m.textContent = t('emailSent'); }
+      catch (err) { m.textContent = err.status === 400 ? t('emailBad') : err.message; } };
   }
 
   const scope = document.querySelector('.scope'), dot = $('scope-dot');

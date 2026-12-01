@@ -1,7 +1,8 @@
 const express = require('express');
 const cfg = require('../config'), bank = require('../database/questionBank');
 const { order } = require('../utils/shuffle'), scoring = require('../engines/scoringEngine');
-module.exports = ({ db, auth, isPaid }) => {
+const { buildEmail } = require('../services/emailService');
+module.exports = ({ db, auth, isPaid, mailer }) => {
   const r = express.Router();
   const need = (req, res, next) => isPaid(req.token) ? next() : res.status(402).json({ error: 'Payment required.' });
   r.use(auth); // questions are free to take; only /results is behind payment
@@ -61,17 +62,29 @@ module.exports = ({ db, auth, isPaid }) => {
     res.json({ answered: n + 1, done });
   });
 
-  r.get('/results', need, (req, res) => {
-    const s = session(req.token);
-    if (answered(req.token) < bank.length) return res.status(409).json({ error: 'Finish all questions first.' });
-    const rows = db.prepare('SELECT * FROM answers WHERE session_token=?').all(req.token);
-    const result = scoring.score(rows, bank);
-    const byId = Object.fromEntries(bank.map(q => [q.id, q]));
-    result.details = result.details.map(d => { const q = byId[d.id], a = rows.find(x => x.question_id === d.id);
-      const ord = order(req.token, q.id, q.options.length);
+  function buildResults(token) {
+    const s = session(token), rows = db.prepare('SELECT * FROM answers WHERE session_token=?').all(token);
+    const result = scoring.score(rows, bank), byId = Object.fromEntries(bank.map(q => [q.id, q]));
+    result.details = result.details.map(d => { const q = byId[d.id], a = rows.find(x => x.question_id === d.id), ord = order(token, q.id, q.options.length);
       return { ...d, question: q.text[s.lang], yourAnswer: a.choice === null ? null : label(q.options[ord[a.choice]], s.lang),
         correctAnswer: label(q.options[q.correct], s.lang), explanation: q.explanation }; });
-    res.json({ ...result, summary: scoring.summary(result), fields: scoring.fieldAlignment(result.domains, JSON.parse(s.interests || '[]')) });
+    return { ...result, summary: scoring.summary(result), fields: scoring.fieldAlignment(result.domains, JSON.parse(s.interests || '[]')) };
+  }
+  r.get('/results', need, (req, res) => {
+    if (answered(req.token) < bank.length) return res.status(409).json({ error: 'Finish all questions first.' });
+    res.json(buildResults(req.token));
+  });
+
+  // Email the results (paid users only, max 3 sends per report so it cannot be used to spam strangers).
+  r.post('/email', need, async (req, res) => {
+    if (!mailer.enabled) return res.status(503).json({ error: 'Email is not available right now.' });
+    if (answered(req.token) < bank.length) return res.status(409).json({ error: 'Finish all questions first.' });
+    const to = String((req.body || {}).email || '').trim();
+    if (to.length > 120 || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(to)) return res.status(400).json({ error: 'Please enter a valid email address.' });
+    if ((session(req.token).email_count || 0) >= 3) return res.status(429).json({ error: 'You have reached the email limit for this report.' });
+    try { await mailer.send(to, buildEmail(buildResults(req.token)));
+      db.prepare('UPDATE sessions SET email_count=COALESCE(email_count,0)+1 WHERE token=?').run(req.token); res.json({ ok: true }); }
+    catch (e) { console.error('EMAIL ERROR:', e.message); res.status(502).json({ error: 'Could not send the email. Please try again later.' }); }
   });
   return r;
 };

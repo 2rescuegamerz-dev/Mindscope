@@ -1,34 +1,33 @@
-# MindScope MVP (logic first)
+# MindScope (Stage 2: Cashfree payments)
 
-Paid (₹49) 20-question timed reasoning screening, English + Hindi. Backend logic is complete; UI polish comes later.
+20 timed questions (free) -> pay Rs 49 -> estimated IQ range, area scores and career fields. English + Hindi.
 
-## Run (VS Code terminal)
-1. Node.js 22.13 or newer.
-2. `npm install`
-3. Copy `.env.example` to `.env` (default `PAYMENT_MODE=mock`).
-4. `npm start`, open http://localhost:3000. `npm test` runs all tests.
-Instagram ad link example: `http://localhost:3000/?utm_source=instagram&utm_campaign=reel1`
+## Run on your computer
+1. Node.js 22.13 or newer. `npm install`
+2. Copy `.env.example` to `.env`. (If your old `.env` has a `PAYMENT_MODE=` line, delete it: fake payments no longer exist.)
+3. `npm start` and open http://localhost:3000. `npm test` runs all tests (they use a local FAKE Cashfree, no keys needed).
+4. Payments are CLOSED until you set `PAYMENT_GATEWAYS=cashfree` and add Cashfree SANDBOX keys. See DEPLOY.md.
 
-## Payment modes
-- `mock` (default, development only): a fake TEST payment page with Success/Failure links. Never available in production.
-- `phonepe`: real PhonePe PG V2. Put sandbox credentials in `.env`, set `BASE_URL` to a public https URL, and register
-  `BASE_URL/api/payments/webhook` plus a webhook username/password in the PhonePe dashboard. Verify the OAuth token URL in
-  `src/services/phonepeService.js` against PhonePe's Authorization doc, and complete PhonePe's UAT sign-off before live keys.
+## How payments are protected
+- The price is set on the server. The browser only sends phone, optional email and (if two gateways are on) the gateway choice.
+- A report unlocks only after the SERVER asks Cashfree for the order and its payments and everything matches: order PAID, a successful
+  payment, amount = Rs 49 and currency = INR. The redirect back to the site and webhook bodies are only hints.
+- Webhooks must carry a valid Cashfree signature (HMAC-SHA256 over the raw body). Repeated deliveries are harmless.
+- Every payment attempt is stored (table `payments`). A second successful payment for one report is kept as `DUPLICATE_PAID` and can be refunded; it is never discarded.
+- Every order remembers `sandbox` or `production`. Only orders from the mode the server is currently in can unlock reports.
+- Refunds are made by the owner with the admin API (below) and tracked in table `refunds`.
 
-## User flow
-Landing page -> details (age, interests) -> 20 timed questions (free) -> pay Rs 49 -> results with estimated IQ range and career fields.
-Results are locked on the server until payment is confirmed; the questions need no payment.
+## Owner tools (need ADMIN_KEY, sent as header `x-admin-key`)
+- `GET /api/admin/stats` visits, paid orders, refunds, and what needs attention (duplicates to refund, mismatches).
+- `GET /api/admin/orders?state=DUPLICATE_PAID` list orders (phone numbers are masked).
+- `POST /api/admin/refunds` body `{"orderId":"MS...","reason":"...","amountPaise":4900}` (amount optional = whatever is left).
+- `GET /api/admin/refunds/REFUND_ID` re-checks the refund with Cashfree and shows its status.
+- `POST /api/admin/orders/ORDER_ID/verify` re-checks an order with Cashfree (for MISMATCH or stuck orders).
 
-## How the estimated IQ range works (`src/config.js` IQ_MODEL, `src/engines/scoringEngine.js`)
-1. Each question has a difficulty weight (1 / 1.5 / 2 / 2.5). Correct answers earn that weight, lightly adjusted for speed.
-2. composite = earned / maximum (0 to 1). IQ = 100 + 15 x (composite - 0.5) / 0.2, clamped to 55-145.
-3. The page shows a 10-point range (for example 110-120), never a single number.
-This is a heuristic with assumed mean and spread. It is NOT calibrated on real test-takers yet. Change `mean`, `sd`, weights
-in `IQ_MODEL` once you have real score data.
+## Scripts
+- `npm run backup` safe copy of the database into `data/backups/`.
+- `npm run sandbox:check` REAL call to Cashfree sandbox with your test keys (creates and reads back one test order).
 
-## Time factor
-The server records when each question is shown and answered. Each difficulty has a limit (45/60/90/120 s); answers after the
-limit (+5 s grace) or skipped answers are incorrect. Correct answers get a speed factor from 1.0 (within half the limit) down to 0.5.
-
-## Funnel stats
-Set `ADMIN_KEY` in `.env`, then `GET /api/admin/stats` with header `x-admin-key`: visits, starts, paid, completes, revenue.
+## Other features
+Estimated IQ range heuristic (`IQ_MODEL` in `src/config.js`, not calibrated on real users), time-weighted scoring, results by email, Hindi/English, owner funnel stats.
+Legal pages in `public/` still contain [BRACKETED] placeholders and are updated in a later stage.

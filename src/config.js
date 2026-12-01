@@ -1,5 +1,7 @@
 // All tunable numbers live here.
 module.exports = {
+  // Developer tools (reset button). On locally, always off when NODE_ENV=production. Set DEV_TOOLS=0 to hide.
+  devToolsOn: () => process.env.NODE_ENV !== 'production' && process.env.DEV_TOOLS !== '0',
   PRICE_PAISE: 4900,                       // Rs 49
   TOTAL_QUESTIONS: 20,
   // Seconds allowed per question, by difficulty (1 easy .. 4 very hard). Preliminary values.
@@ -8,7 +10,9 @@ module.exports = {
   // Time weighting for CORRECT answers: factor = clamp(1.5 - timeUsed/limit, 0.5, 1)
   SPEED: { fullCreditUntil: 0.5, minFactor: 0.5 },
   MEMORY_SCALE: Number(process.env.MEMORY_DISPLAY_SCALE || 1), // tests shrink this
-  ORDER_REUSE_MS: 15 * 60 * 1000,
+  CURRENCY: 'INR',
+  ORDER_EXPIRY_MIN: 30,                    // how long a gateway order stays payable
+  ORDER_REUSE_MS: 25 * 60 * 1000,         // an open order younger than this is reused instead of creating a new one
   // Estimated-IQ heuristic. NOT norm-based: tune these numbers when you have real user data.
   // composite (0..1) = difficulty-weighted share of correct answers, lightly adjusted for speed.
   // IQ = 100 + 15 * (composite - mean) / sd, clamped, then shown as a 10-point range.

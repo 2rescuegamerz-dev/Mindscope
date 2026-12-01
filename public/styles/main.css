@@ -87,3 +87,10 @@ body{background:#fff}
 .fine{font-size:.72rem;margin:0}
 .iq{text-align:center;margin-bottom:14px}.iq .meta{margin:0}
 .iq-num{font:800 clamp(2.4rem,10vw,3.6rem) var(--display);margin:4px 0 0;color:var(--violet)}
+
+.tools{display:flex;gap:8px}.links a{color:inherit}
+#email-form label{margin-bottom:12px}
+
+/* Stage 2: payment form */
+input[type=tel],input[type=email]{display:block;width:100%;margin-top:6px;padding:13px;font:inherit;color:var(--ink);background:var(--haze);border:2px solid var(--line);border-radius:12px;min-height:48px}
+.test-banner{background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:10px;padding:8px 12px;font-size:.9rem;margin:0 0 12px}

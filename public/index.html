@@ -9,7 +9,8 @@
 <body>
   <header class="top">
     <a class="logo" href="/"><span class="logo-mark"></span>MindScope</a>
-    <button class="btn ghost small" id="btn-lang" type="button">हिंदी</button>
+    <div class="tools"><button class="btn ghost small" id="btn-reset" type="button" hidden title="Developer tool: deletes this test session and starts over">Reset test</button>
+    <button class="btn ghost small" id="btn-lang" type="button">हिंदी</button></div>
   </header>
   <main>
     <section id="screen-landing" class="screen active">
@@ -39,12 +40,17 @@
 
     <section id="screen-pay" class="screen">
       <h2 data-i18n="payTitle"></h2>
-      <div class="card">
+      <form id="pay-form" class="card" novalidate>
+        <p class="test-banner" id="test-banner" hidden data-i18n="testBanner"></p>
         <p class="price">₹49 <small data-i18n="oneTime"></small></p>
         <ul class="list"><li data-i18n="p1"></li><li data-i18n="p2"></li><li data-i18n="p3"></li></ul>
+        <label><span data-i18n="phone"></span><input type="tel" name="phone" inputmode="numeric" autocomplete="tel" maxlength="16" placeholder="98765 43210" required></label>
+        <label><span data-i18n="emailOpt"></span><input type="email" name="email" maxlength="100" autocomplete="email" placeholder="you@example.com"></label>
+        <fieldset id="gateway-choice" hidden><legend data-i18n="payWith"></legend><div id="gateway-options" class="chips"></div></fieldset>
+        <p class="meta"><span data-i18n="whyData"></span> <a href="/privacy.html" data-i18n="privacyLink"></a></p>
         <p class="error" id="pay-error" role="alert"></p>
-        <button class="btn" id="btn-pay" data-i18n="payBtn"></button>
-      </div>
+        <button class="btn" id="btn-pay" type="submit" data-i18n="payBtn"></button>
+      </form>
     </section>
 
     <section id="screen-verify" class="screen"><h2 id="verify-title"></h2><p class="lead small" id="verify-msg"></p>
@@ -64,7 +70,7 @@
 
     <section id="screen-results" class="screen"><div id="results"></div></section>
   </main>
-  <footer><p class="fine" data-i18n="footer"></p></footer>
+  <footer><p class="fine" data-i18n="footer"></p><p class="fine links"><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/refund.html">Refund policy</a></p></footer>
   <script src="scripts/app.js"></script>
 </body>
 </html>

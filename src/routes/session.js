@@ -1,10 +1,11 @@
 const crypto = require('crypto'), express = require('express');
-const cfg = require('../config');
-module.exports = ({ db }) => {
+const cfg = require('../config'), gateways = require('../services/payments'), { paymentEnvironment } = require('../utils/environment');
+module.exports = ({ db, mailer }) => {
   const r = express.Router();
   const ev = db.prepare('INSERT INTO events(name,source,created_at) VALUES(?,?,?)');
   r.post('/visit', (req, res) => { ev.run('visit', String((req.body || {}).utm_source || '').slice(0, 40), Date.now()); res.json({ ok: true }); });
-  r.get('/config', (req, res) => res.json({ pricePaise: cfg.PRICE_PAISE, interests: Object.keys(cfg.INTERESTS), total: cfg.TOTAL_QUESTIONS }));
+  r.get('/config', (req, res) => res.json({ pricePaise: cfg.PRICE_PAISE, interests: Object.keys(cfg.INTERESTS), total: cfg.TOTAL_QUESTIONS, devTools: cfg.devToolsOn(),
+    payments: { open: gateways.enabled().length > 0, gateways: gateways.enabled().map(id => ({ id, label: gateways.get(id).label })), default: gateways.defaultGateway(), environment: paymentEnvironment() }, emailEnabled: !!(mailer && mailer.enabled) }));
   r.post('/session', (req, res) => {
     const b = req.body || {}, age = Number(b.age);
     // Age rules: 5-17 need guardian consent, 18-100 do not, anything else is invalid.
